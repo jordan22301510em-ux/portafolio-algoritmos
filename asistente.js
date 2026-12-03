@@ -238,4 +238,5 @@
 
   reiniciar();
   indexar();
+  window.reindexarAsistente = indexar;   // permite re-indexar cuando cambian las actividades
 })();
