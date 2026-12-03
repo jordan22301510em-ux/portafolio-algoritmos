@@ -1350,16 +1350,6 @@
       "documento": "trabajos/unidad 2/CostosProductos.rar"
     },
     {
-      "id": "u3s2-001",
-      "semana": 10,
-      "grupo": null,
-      "titulo": "Trabajo semana 2",
-      "desc": "Actividads demostradas en imágenes o documentos",
-      "etiqueta": "Pendiente",
-      "imagen": "trabajos/u3s2-evidencia.jpg",
-      "documento": "trabajos/u3s2-informe.pdf"
-    },
-    {
       "id": "u3s3-001",
       "semana": 11,
       "grupo": null,
@@ -1418,6 +1408,26 @@
       "etiqueta": "Pendiente",
       "imagen": "trabajos/u4s4-evidencia.jpg",
       "documento": "trabajos/u4s4-informe.pdf"
+    },
+    {
+      "id": "amx828b3z6d8",
+      "semana": 10,
+      "grupo": null,
+      "titulo": "actividad 1",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-10/metodo1ac3sem10-mx82a9l2mf.png",
+      "documento": ""
+    },
+    {
+      "id": "amx829rbiwy6",
+      "semana": 10,
+      "grupo": null,
+      "titulo": "actividad 2",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-10/metodo2ac3sem10-mx82a9l2m1.png",
+      "documento": ""
     }
   ]
 }
