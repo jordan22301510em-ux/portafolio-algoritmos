@@ -1350,16 +1350,6 @@
       "documento": "trabajos/unidad 2/CostosProductos.rar"
     },
     {
-      "id": "u3s3-001",
-      "semana": 11,
-      "grupo": null,
-      "titulo": "Trabajo semana 3",
-      "desc": "Actividads demostradas en imágenes o documentos",
-      "etiqueta": "Pendiente",
-      "imagen": "trabajos/u3s3-evidencia.jpg",
-      "documento": "trabajos/u3s3-informe.pdf"
-    },
-    {
       "id": "u3s4-001",
       "semana": 12,
       "grupo": null,
@@ -1427,6 +1417,146 @@
       "desc": "",
       "etiqueta": "",
       "imagen": "trabajos/semana-10/metodo2ac3sem10-mx82a9l2m1.png",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavwvu",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 1",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto1ac1sema11-mx83joy9k3s.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx83isav2k0",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 2",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto2ac1sema11-mx83jotybfi.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavm92",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 3",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto3ac1sema11-mx83jotyo6j.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavce3",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 4",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto4ac1sema11-mx83joty3xq.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavofb",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 5",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto5ac1sema11-mx83jqxqi71.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isav94g",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 6",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto6ac1sema11-mx83jrx59vr.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavo2z",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 7",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto7ac1sema11-mx83jsfvgy6.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavusl",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 8",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto8ac1sema11-mx83jscllc5.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavdti",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 9",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto9ac1sema11-mx83jt2kmkm.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavqie",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 10",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto10ac1sema11-mx83jtoefpd.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavig7",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 11",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto11ac1sema11-mx83jueivk0.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavs3l",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 12",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto12ac1sema11-mx83jusxriw.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavy2i",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 13",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto13ac1sema11-mx83jv5k4gi.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx83isavey9",
+      "semana": 11,
+      "grupo": null,
+      "titulo": "Actividad 14",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-11/meto14ac1sema11-mx83jvztsdl.webp",
       "documento": ""
     }
   ]
