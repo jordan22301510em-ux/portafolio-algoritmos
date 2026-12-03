@@ -98,6 +98,22 @@ code{font:.8rem var(--mono);background:rgba(58,160,255,.12);padding:1px 6px;bord
 .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
 .log{font:.76rem/1.7 var(--mono);color:var(--mut);max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(3,9,22,.7)}
 .log .ok{color:var(--mint)}.log .er{color:var(--red)}
+.bk{width:min(980px,100%)}
+.bk-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:6px}
+.bk-top label.f{margin:0}
+.bk-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+.bk-sum{font:.78rem var(--mono);color:var(--mut);margin-left:auto}
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;max-height:44vh;overflow:auto;padding:4px}
+.bk-c{position:relative;border:1px solid var(--line);border-radius:14px;background:rgba(3,9,22,.7);overflow:hidden;display:flex;flex-direction:column}
+.bk-c .pv{height:104px;background:#0a1f40;display:grid;place-items:center;font:700 1rem var(--mono);color:var(--cyan);overflow:hidden}
+.bk-c .pv img{width:100%;height:100%;object-fit:cover}
+.bk-c .nm{font:.64rem var(--mono);color:var(--mut);padding:6px 10px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-c input{background:rgba(3,9,22,.9);border:0;border-top:1px solid var(--line);color:var(--ink);font:.84rem var(--sans);padding:9px 10px;outline:0;width:100%}
+.bk-c input:focus{box-shadow:inset 0 0 0 1px var(--cyan)}
+.bk-c .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,107,129,.5);background:rgba(2,5,13,.88);color:var(--red);cursor:pointer;font-weight:700;line-height:1}
+.opt{display:flex;align-items:center;gap:8px;font:.74rem var(--mono);color:var(--mut);cursor:pointer}
+.opt input{accent-color:#3aa0ff}
+.drop.over{border-color:var(--cyan)}
 @media(max-width:560px){.it{flex-wrap:wrap}.ops{width:100%;justify-content:flex-start}.head .acts{margin-left:0;width:100%}.head .acts .btn{width:100%;justify-content:center}.card{padding:16px}}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:90;padding:12px 20px;border-radius:12px;border:1px solid var(--line2);background:rgba(6,14,32,.97);font:.82rem var(--mono);pointer-events:none;transition:.3s;max-width:92vw}
 #toast.show{opacity:1;transform:translateX(-50%)}
@@ -132,14 +148,35 @@ code{font:.8rem var(--mono);background:rgba(58,160,255,.12);padding:1px 6px;bord
   <label class="f">SEMANA<select id="eW"></select></label>
   <div class="two">
     <div><span class="f" style="font:700 .72rem var(--mono);color:var(--cyan)">IMAGEN (para “Visualizar”)</span>
-      <div class="fz" id="zI" tabindex="0"><div class="th" id="pI">IMG</div><div><em id="nI">Soltar o elegir imagen</em>PNG, JPG, WEBP, GIF</div></div>
+      <div class="fz" id="zI" tabindex="0"><div class="th" id="pI">IMG</div><div><em id="nI">Soltar o elegir imagen</em>PNG, JPG, WEBP, GIF · puedes elegir varias</div></div>
       <button class="btn s d" id="xI" style="margin-top:8px;display:none">Quitar imagen</button></div>
     <div><span class="f" style="font:700 .72rem var(--mono);color:var(--cyan)">DOCUMENTO (para “Descargar”)</span>
       <div class="fz" id="zD" tabindex="0"><div class="th" id="pD">DOC</div><div><em id="nD">Soltar o elegir documento</em>PDF, Word, TXT, ZIP…</div></div>
       <button class="btn s d" id="xD" style="margin-top:8px;display:none">Quitar documento</button></div>
   </div>
-  <input type="file" id="fI" accept="image/*" hidden><input type="file" id="fD" hidden>
+  <input type="file" id="fI" accept="image/*" multiple hidden><input type="file" id="fD" hidden>
   <div class="row"><button class="btn" id="eCancel">Cancelar</button><button class="btn p" id="eSave">Guardar en borrador</button></div>
+</div></div>
+
+<!-- Subida masiva -->
+<div class="ov" id="ovBulk"><div class="box bk">
+  <h3>Subir varias actividades a la vez</h3>
+  <div class="bk-top">
+    <label class="f">SEMANA<select id="kW"></select></label>
+    <label class="f">GRUPO (opcional)<input id="kG" maxlength="60" placeholder="Ej. Actividad 2" autocomplete="off"></label>
+    <label class="f">NOMBRES<select id="kM"><option value="num">Numerar automáticamente</option><option value="file">Usar el nombre del archivo</option></select></label>
+    <label class="f" id="kPw">PREFIJO<input id="kP" value="Actividad" maxlength="40" autocomplete="off"></label>
+    <label class="f" id="kSw">EMPEZAR EN<input id="kS" type="number" min="1" value="1"></label>
+  </div>
+  <div class="bk-tools">
+    <button class="btn s" id="kAdd" type="button">+ Agregar más archivos</button>
+    <button class="btn s" id="kDir" type="button">Elegir carpeta</button>
+    <span class="bk-sum" id="kSum"></span>
+  </div>
+  <div class="bk-grid" id="kGrid"></div>
+  <p class="hint">Puedes soltar más archivos en esta ventana, pegar capturas con Ctrl+V y editar cualquier título antes de agregar.</p>
+  <input type="file" id="kIn" multiple hidden><input type="file" id="kInDir" webkitdirectory multiple hidden>
+  <div class="row"><button class="btn" id="kCancel" type="button">Cancelar</button><button class="btn p" id="kOk" type="button">Agregar al borrador</button></div>
 </div></div>
 
 <!-- Conexión -->
@@ -179,6 +216,7 @@ code{font:.8rem var(--mono);background:rgba(58,160,255,.12);padding:1px 6px;bord
   var IMG = /\.(png|jpe?g|gif|webp|bmp|svg|avif)$/i;
   var cfg = {}; try { cfg = JSON.parse(localStorage.getItem('adm_cfg') || '{}'); } catch (e) {}
   var data = null, baseText = '', week = 1, ops = 0, editing = null;
+  var optOn = localStorage.getItem('adm_opt') !== '0';
   var pending = {};            // id -> {imagen:File, documento:File}
   var urls = {};               // id -> {imagen:objectURL}
   var delFiles = [];           // rutas a borrar del repositorio
@@ -292,9 +330,10 @@ code{font:.8rem var(--mono);background:rgba(58,160,255,.12);padding:1px 6px;bord
   function renderMain() {
     var items = weekItems(week), u = wkU(week), ut = data.unidades[u - 1].titulo;
     var h = '<div class="card"><div class="head"><div><h2>Semana ' + week + '</h2><p>Unidad ' + u + ': ' + esc(ut) + ' · ' + items.length + ' ' + (items.length === 1 ? 'actividad' : 'actividades') + '</p></div>' +
-      '<div class="acts"><button class="btn p" id="bNew">+ Nueva actividad</button></div></div>' +
-      '<div class="drop" id="bulk" tabindex="0"><b>Subida rápida:</b> arrastra aquí tus imágenes y documentos o haz clic para elegirlos' +
-      '<small>Se crea una actividad por archivo; una imagen y un documento con el mismo nombre se unen en una sola. Luego puedes editar los títulos.</small></div>' +
+      '<div class="acts"><button class="btn p" id="bMulti">⇪ Subir varias imágenes</button><button class="btn" id="bNew">+ Una actividad</button>' +
+      '<label class="opt"><input type="checkbox" id="optImg"' + (optOn ? ' checked' : '') + '> Optimizar fotos grandes</label></div></div>' +
+      '<div class="drop" id="bulk" tabindex="0"><b>Subida masiva:</b> arrastra aquí todas tus imágenes y documentos, o haz clic para elegirlos' +
+      '<small>Elige o suelta muchos a la vez (también puedes pegar con Ctrl+V). Una imagen y un documento con el mismo nombre se unen en una sola actividad.</small></div>' +
       '<input type="file" id="bulkIn" multiple hidden>';
     var last = '\u0000';
     h += '<div class="list">';
@@ -320,40 +359,117 @@ code{font:.8rem var(--mono);background:rgba(58,160,255,.12);padding:1px 6px;bord
   document.addEventListener('click', function (e) {
     var wb = e.target.closest('.wb'); if (wb) { week = +wb.getAttribute('data-w'); renderAll(); window.scrollTo(0, 0); return; }
     if (e.target.closest('#bNew')) { openEditor(null); return; }
+    if (e.target.closest('#bMulti')) { $('#bulkIn').click(); return; }
     var b = e.target.closest('[data-act]'); if (b) { act(b.getAttribute('data-act'), b.getAttribute('data-id')); return; }
     if (e.target.closest('#bulk')) { $('#bulkIn').click(); }
   });
-  document.addEventListener('change', function (e) { if (e.target.id === 'bulkIn') { bulkAdd([].slice.call(e.target.files)); e.target.value = ''; } });
+  document.addEventListener('change', function (e) {
+    if (e.target.id === 'bulkIn') { var fs = [].slice.call(e.target.files); e.target.value = ''; openBulk(fs); }
+    if (e.target.id === 'optImg') { optOn = e.target.checked; localStorage.setItem('adm_opt', optOn ? '1' : '0'); }
+  });
   function dnd(el, fn) {
     ['dragenter', 'dragover'].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); el.classList.add('over'); }); });
     ['dragleave', 'drop'].forEach(function (ev) { el.addEventListener(ev, function (e) { e.preventDefault(); el.classList.remove('over'); }); });
     el.addEventListener('drop', function (e) { fn([].slice.call(e.dataTransfer.files)); });
   }
-  document.addEventListener('dragover', function (e) { var d = e.target.closest && e.target.closest('#bulk'); if (d) { e.preventDefault(); d.classList.add('over'); } });
-  document.addEventListener('dragleave', function (e) { var d = e.target.closest && e.target.closest('#bulk'); if (d) d.classList.remove('over'); });
-  document.addEventListener('drop', function (e) { var d = e.target.closest && e.target.closest('#bulk'); if (d) { e.preventDefault(); d.classList.remove('over'); bulkAdd([].slice.call(e.dataTransfer.files)); } });
 
   function tooBig(f) { if (f.size > 90 * 1024 * 1024) { toast(f.name + ' pesa más de 90 MB: GitHub no lo permite.', true); return true; } if (f.size > 25 * 1024 * 1024) toast(f.name + ' es grande (>25 MB); la subida puede tardar.'); return false; }
 
-  function bulkAdd(files) {
-    var map = {}, order = [];
+  /* ---------- Subida masiva ---------- */
+  var bk = { rows: [] }, bkSeq = 0;
+  var SKIP = /^(\.|thumbs\.db$|desktop\.ini$)/i;
+  function stemOf(n) { return n.replace(/\.[^.]+$/, ''); }
+  function bkIngest(files) {
+    var n = 0;
     files.forEach(function (f) {
-      if (tooBig(f)) return;
-      var stem = f.name.replace(/\.[^.]+$/, ''), key = slug(stem);
-      if (!map[key]) { map[key] = { stem: stem }; order.push(key); }
-      if (IMG.test(f.name) && !map[key].imagen) map[key].imagen = f; else if (!map[key].documento) map[key].documento = f; else if (!map[key].imagen && IMG.test(f.name)) map[key].imagen = f;
+      if (SKIP.test(f.name) || tooBig(f)) return;
+      var isImg = IMG.test(f.name), key = slug(stemOf(f.name)), slot = isImg ? 'imagen' : 'documento';
+      var row = bk.rows.filter(function (r) { return r.key.split('~')[0] === key && !r[slot]; })[0];
+      if (!row) { row = { key: key + '~' + (++bkSeq), stem: stemOf(f.name), imagen: null, documento: null, title: '', manual: false, url: '' }; bk.rows.push(row); }
+      row[slot] = f; if (isImg) row.url = URL.createObjectURL(f);
+      n++;
     });
-    order.forEach(function (k) {
-      var m = map[k], id = uid();
-      var a = { id: id, semana: week, grupo: null, titulo: m.stem.replace(/[_]+/g, ' ').trim(), desc: '', etiqueta: '', imagen: '', documento: '', _n: 1 };
-      data.actividades.push(a);
+    bk.rows.sort(function (x, y) { return x.stem.localeCompare(y.stem, undefined, { numeric: true, sensitivity: 'base' }); });
+    return n;
+  }
+  function bkTitles() {
+    var num = $('#kM').value === 'num', start = parseInt($('#kS').value, 10); if (!(start >= 1)) start = 1;
+    var pre = $('#kP').value.trim(), n = start;
+    bk.rows.forEach(function (r) { if (r.manual) return; r.title = num ? (pre ? pre + ' ' : '') + (n++) : r.stem.replace(/[_]+/g, ' ').trim(); });
+    $('#kPw').style.display = $('#kSw').style.display = num ? '' : 'none';
+  }
+  function bkSync() { var ins = document.querySelectorAll('#kGrid input[data-k]'); [].forEach.call(ins, function (i) { var r = bk.rows.filter(function (x) { return x.key === i.getAttribute('data-k'); })[0]; if (r) i.value = r.title; }); }
+  function bkRender() {
+    $('#kGrid').innerHTML = bk.rows.map(function (r) {
+      var names = [r.imagen && r.imagen.name, r.documento && r.documento.name].filter(Boolean).join(' + ');
+      var pv = r.url ? '<img src="' + esc(r.url) + '" alt="">' : (r.documento ? (r.documento.name.split('.').pop() || 'DOC').slice(0, 4).toUpperCase() : '?');
+      return '<div class="bk-c"><button class="x" data-bk="rm" data-k="' + esc(r.key) + '" aria-label="Quitar" title="Quitar">×</button><div class="pv">' + pv + '</div><div class="nm" title="' + esc(names) + '">' + esc(names) + '</div><input data-bk="t" data-k="' + esc(r.key) + '" value="' + esc(r.title) + '" maxlength="120"></div>';
+    }).join('') || '<div class="empty" style="grid-column:1/-1">Aún no hay archivos.</div>';
+    var im = bk.rows.filter(function (r) { return r.imagen; }).length, dc = bk.rows.filter(function (r) { return r.documento; }).length;
+    $('#kSum').textContent = bk.rows.length + ' actividades · ' + im + ' imágenes · ' + dc + ' documentos';
+    $('#kOk').disabled = !bk.rows.length; $('#kOk').textContent = bk.rows.length ? 'Agregar ' + bk.rows.length + ' al borrador' : 'Agregar al borrador';
+  }
+  function openBulk(files, w) {
+    var isOpen = $('#ovBulk').classList.contains('open');
+    if (!isOpen) {
+      bk.rows = []; bkSeq = 0;
+      var sel = ''; for (var i = 1; i <= 16; i++) sel += '<option value="' + i + '"' + (i === (w || week) ? ' selected' : '') + '>Semana ' + i + ' (Unidad ' + wkU(i) + ')</option>';
+      $('#kW').innerHTML = sel; $('#kG').value = ''; $('#kM').value = 'num'; $('#kP').value = 'Actividad';
+      $('#kS').value = weekItems(w || week).length + 1;
+    }
+    if (!bkIngest(files)) { if (!isOpen) return; }
+    bkTitles(); bkRender(); $('#ovBulk').classList.add('open');
+  }
+  function bkClose() { bk.rows.forEach(function (r) { if (r.url) URL.revokeObjectURL(r.url); }); bk.rows = []; $('#ovBulk').classList.remove('open'); }
+  $('#kAdd').addEventListener('click', function () { $('#kIn').click(); });
+  $('#kDir').addEventListener('click', function () { $('#kInDir').click(); });
+  ['kIn', 'kInDir'].forEach(function (id) { $('#' + id).addEventListener('change', function (e) { var fs = [].slice.call(e.target.files); e.target.value = ''; openBulk(fs); }); });
+  ['#kM', '#kP', '#kS'].forEach(function (s) { $(s).addEventListener('input', function () { bkTitles(); bkSync(); }); });
+  $('#kGrid').addEventListener('input', function (e) { var k = e.target.getAttribute('data-k'); var r = bk.rows.filter(function (x) { return x.key === k; })[0]; if (r) { r.title = e.target.value; r.manual = true; } });
+  $('#kGrid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-bk="rm"]'); if (!b) return;
+    var k = b.getAttribute('data-k'); bk.rows = bk.rows.filter(function (x) { return x.key !== k; }); bkTitles(); bkRender();
+  });
+  $('#kCancel').addEventListener('click', bkClose);
+  $('#kOk').addEventListener('click', function () {
+    if (!bk.rows.length) return;
+    var w = +$('#kW').value, g = $('#kG').value.trim() || null, n = bk.rows.length;
+    bk.rows.forEach(function (r) {
+      var id = uid();
+      data.actividades.push({ id: id, semana: w, grupo: g, titulo: r.title.trim() || r.stem, desc: '', etiqueta: '', imagen: '', documento: '', _n: 1 });
       pending[id] = {}; urls[id] = {};
-      if (m.imagen) { pending[id].imagen = m.imagen; urls[id].imagen = URL.createObjectURL(m.imagen); }
-      if (m.documento) pending[id].documento = m.documento;
+      if (r.imagen) { pending[id].imagen = r.imagen; urls[id].imagen = r.url; }
+      if (r.documento) pending[id].documento = r.documento;
       setDirty();
     });
-    if (order.length) { toast(order.length + ' actividad(es) añadida(s) al borrador. Pulsa “Publicar cambios”.'); renderAll(); }
-  }
+    bk.rows = []; $('#ovBulk').classList.remove('open'); week = w; renderAll();
+    toast(n + ' actividades añadidas a la Semana ' + w + '. Revisa y pulsa “Publicar cambios”.');
+  });
+  /* arrastrar y soltar en cualquier parte de la página */
+  function hasFiles(e) { return e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], 'Files') > -1; }
+  document.addEventListener('dragover', function (e) {
+    if (!hasFiles(e)) return; e.preventDefault();
+    var d = $('#bulk'); if (d && !document.querySelector('.ov.open')) d.classList.add('over');
+  });
+  document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) { var d = $('#bulk'); if (d) d.classList.remove('over'); } });
+  document.addEventListener('drop', function (e) {
+    var d = $('#bulk'); if (d) d.classList.remove('over');
+    if (!hasFiles(e) || (e.target.closest && e.target.closest('.fz'))) return;
+    e.preventDefault();
+    var fs = [].slice.call(e.dataTransfer.files);
+    if ($('#ovBulk').classList.contains('open')) return openBulk(fs);
+    if (document.querySelector('.ov.open')) return;
+    openBulk(fs);
+  });
+  /* pegar capturas con Ctrl+V */
+  document.addEventListener('paste', function (e) {
+    var t = (e.target.tagName || '').toLowerCase(); if (t === 'input' || t === 'textarea') return;
+    var fs = [].slice.call((e.clipboardData && e.clipboardData.files) || []).filter(function (f) { return /^image\//.test(f.type); });
+    if (!fs.length) return; e.preventDefault();
+    fs = fs.map(function (f, i) { return new File([f], 'captura-' + Date.now().toString(36) + '-' + i + '.' + ((f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')), { type: f.type }); });
+    if (document.querySelector('.ov.open') && !$('#ovBulk').classList.contains('open')) return;
+    openBulk(fs);
+  });
 
   function act(a, id) {
     var list = data.actividades, a0 = list.filter(function (x) { return x.id === id; })[0]; if (!a0) return;
@@ -399,8 +515,15 @@ code{font:.8rem var(--mono);background:rgba(58,160,255,.12);padding:1px 6px;bord
   [['I', '#zI', '#fI'], ['D', '#zD', '#fD']].forEach(function (z) {
     $(z[1]).addEventListener('click', function () { $(z[2]).click(); });
     $(z[1]).addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(z[2]).click(); } });
-    $(z[2]).addEventListener('change', function (e) { setFile(z[0], e.target.files[0]); e.target.value = ''; });
-    dnd($(z[1]), function (fs) { setFile(z[0], fs[0]); });
+    var pick = function (fs) {
+      if (z[0] === 'I' && fs.length > 1) {
+        if (editing && editing.id) { toast('Para varias imágenes usa “Subir varias imágenes”. Se usará solo la primera.'); }
+        else { var w = +$('#eW').value; $('#ovEdit').classList.remove('open'); openBulk(fs, w); return; }
+      }
+      setFile(z[0], fs[0]);
+    };
+    $(z[2]).addEventListener('change', function (e) { var fs = [].slice.call(e.target.files); e.target.value = ''; if (fs.length) pick(fs); });
+    dnd($(z[1]), function (fs) { if (fs.length) pick(fs); });
   });
   $('#xI').addEventListener('click', function () { tmp.I = null; if (editing) editing = Object.assign({}, editing, { imagen: '' }); tmp.xI = 1; fillZone('I'); });
   $('#xD').addEventListener('click', function () { tmp.D = null; if (editing) editing = Object.assign({}, editing, { documento: '' }); tmp.xD = 1; fillZone('D'); });
@@ -465,61 +588,117 @@ code{font:.8rem var(--mono);background:rgba(58,160,255,.12);padding:1px 6px;bord
   /* ---------- Publicar ---------- */
   function logLine(t, cls) { var l = document.createElement('div'); if (cls) l.className = cls; l.textContent = t; $('#pLog').appendChild(l); $('#pLog').scrollTop = 1e9; }
   $('#pClose').addEventListener('click', function () { $('#ovPub').classList.remove('open'); });
+  function gj(p, m, b) {
+    return api('/repos/' + cfg.owner + '/' + cfg.repo + '/git/' + p, { method: m || 'GET', body: b ? JSON.stringify(b) : undefined }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = {}; try { j = JSON.parse(t); } catch (x) {}
+        if (!r.ok) {
+          var er = new Error(r.status === 403 || r.status === 404 ? 'Sin permiso o no encontrado (' + r.status + '). Revisa que el token tenga “Contents: Read and write” y que la rama exista.' : 'GitHub respondió ' + r.status + (j.message ? ': ' + j.message : ''));
+          er.status = r.status; er.gh = j.message || ''; throw er;
+        }
+        return j;
+      });
+    });
+  }
+  function pool(items, limit, fn) {
+    return new Promise(function (ok, bad) {
+      var i = 0, run = 0, res = [], fail = false;
+      function next() {
+        if (fail) return;
+        if (i >= items.length && run === 0) return ok(res);
+        while (run < limit && i < items.length && !fail) {
+          (function (k) { run++; fn(items[k], k).then(function (r) { res[k] = r; run--; next(); }, function (er) { fail = true; bad(er); }); })(i++);
+        }
+      }
+      next();
+    });
+  }
+  function optimize(f) {
+    if (!optOn || !/\.(jpe?g|png|webp)$/i.test(f.name) || f.size < 1.5 * 1024 * 1024 || !window.createImageBitmap) return Promise.resolve(f);
+    return createImageBitmap(f).then(function (bm) {
+      var sc = Math.min(1, 2200 / Math.max(bm.width, bm.height)), w = Math.round(bm.width * sc), h = Math.round(bm.height * sc);
+      var c = document.createElement('canvas'); c.width = w; c.height = h;
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(bm, 0, 0, w, h); if (bm.close) bm.close();
+      return new Promise(function (res) {
+        c.toBlob(function (b) { res(!b || b.size >= f.size ? f : new File([b], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' })); }, 'image/jpeg', 0.88);
+      });
+    }).catch(function () { return f; });
+  }
+  function commitAll(entries, msg) {
+    var br = cfg.branch || 'main';
+    var attempt = function (n, withDel) {
+      var list = withDel ? entries : entries.filter(function (x) { return x.sha !== null; });
+      return gj('ref/heads/' + br).then(function (ref) {
+        var head = ref.object.sha;
+        return gj('commits/' + head).then(function (c) {
+          return gj('trees', 'POST', { base_tree: c.tree.sha, tree: list }).then(function (t) {
+            return gj('commits', 'POST', { message: msg, tree: t.sha, parents: [head] });
+          }).then(function (nc) { return gj('refs/heads/' + br, 'PATCH', { sha: nc.sha }); });
+        });
+      }).catch(function (er) {
+        if (er.status === 422 && /fast.?forward/i.test(er.gh) && n < 3) return attempt(n + 1, withDel);
+        if (er.status === 422 && withDel && entries.some(function (x) { return x.sha === null; })) { logLine('  ! No se pudieron borrar algunos archivos antiguos; se publica el resto.', 'er'); return attempt(n + 1, false); }
+        throw er;
+      });
+    };
+    return attempt(0, true);
+  }
   $('#bPub').addEventListener('click', function () {
     if (!online || !ops) return;
     var jobs = [];
     data.actividades.forEach(function (a) {
       var p = pending[a.id]; if (!p) return;
-      ['imagen', 'documento'].forEach(function (k) {
-        if (!p[k]) return;
-        var f = p[k], ext = (f.name.match(/\.([^.]+)$/) || [, 'bin'])[1].toLowerCase(), stem = slug(f.name.replace(/\.[^.]+$/, ''));
-        jobs.push({ a: a, k: k, f: f, path: 'trabajos/semana-' + pad(a.semana) + '/' + stem + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 4) + '.' + ext });
-      });
+      ['imagen', 'documento'].forEach(function (k) { if (p[k]) jobs.push({ a: a, k: k, f: p[k] }); });
     });
-    var total = jobs.length + 2 + delFiles.length, done = 0;
+    var total = jobs.length + 2, done = 0;
     $('#ovPub').classList.add('open'); $('#pLog').innerHTML = ''; $('#pTitle').textContent = 'Publicando…'; $('#pClose').disabled = true; $('#pSite').style.display = 'none';
     var step = function () { done++; $('#pBar').style.width = Math.round(done / total * 100) + '%'; };
     $('#pBar').style.width = '0%';
-    var chain = Promise.resolve();
-    chain = chain.then(function () {
-      logLine('Comprobando la versión actual en GitHub…');
-      return getFile('data/actividades.json').then(function (f) {
-        var remote = f && f.content ? b64utf8(f.content) : null;
-        if (remote && remote !== baseText && !confirm('El archivo de actividades en GitHub cambió desde que abriste el panel (quizá desde otro equipo).\n\n¿Sobrescribirlo con tu borrador?')) throw new Error('Publicación cancelada.');
-        step();
-      });
-    });
-    jobs.forEach(function (j) {
-      chain = chain.then(function () {
-        logLine('Subiendo ' + (j.k === 'imagen' ? 'imagen' : 'documento') + ': ' + j.f.name + ' …');
-        return fileB64(j.f).then(function (b) { return putFile(j.path, b, 'Subir ' + j.k + ': ' + j.a.titulo); }).then(function () {
-          j.a[j.k] = j.path; delete pending[j.a.id][j.k]; logLine('  ✓ ' + j.path, 'ok'); step();
+    logLine('Comprobando la versión actual en GitHub…');
+    getFile('data/actividades.json').then(function (f) {
+      var remote = f && f.content ? b64utf8(f.content) : null;
+      if (remote && remote !== baseText && !confirm('El archivo de actividades en GitHub cambió desde que abriste el panel (quizá desde otro equipo).\n\n¿Sobrescribirlo con tu borrador?')) throw new Error('Publicación cancelada.');
+      step();
+      if (jobs.length) logLine('Subiendo ' + jobs.length + ' archivo(s) en paralelo…');
+      var cnt = 0;
+      return pool(jobs, 4, function (j) {
+        return optimize(j.f).then(function (f) {
+          var ext = (f.name.match(/\.([^.]+)$/) || [, 'bin'])[1].toLowerCase(), stem = slug(f.name.replace(/\.[^.]+$/, ''));
+          j.path = 'trabajos/semana-' + pad(j.a.semana) + '/' + stem + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5) + '.' + ext;
+          return fileB64(f).then(function (b) { return gj('blobs', 'POST', { content: b, encoding: 'base64' }); }).then(function (r) {
+            j.sha = r.sha; cnt++; step();
+            logLine('  ✓ (' + cnt + '/' + jobs.length + ') ' + j.f.name + (f !== j.f ? ' · optimizada' : ''), 'ok');
+          });
         });
       });
-    });
-    chain = chain.then(function () {
-      logLine('Guardando lista de actividades…');
-      var text = JSON.stringify(clean(data), null, 2) + '\n';
-      return putFile('data/actividades.json', utf8b64(text), 'Actualizar actividades del portafolio').then(function () {
-        baseText = text; logLine('  ✓ data/actividades.json', 'ok'); step();
+    }).then(function () {
+      logLine('Guardando la lista de actividades y publicando…');
+      var snap = clean(data);
+      jobs.forEach(function (j) { var s = snap.actividades.filter(function (x) { return x.id === j.a.id; })[0]; if (s) s[j.k] = j.path; });
+      var text = JSON.stringify(snap, null, 2) + '\n';
+      return gj('blobs', 'POST', { content: utf8b64(text), encoding: 'base64' }).then(function (jb) {
+        var entries = jobs.map(function (j) { return { path: repoPath(j.path), mode: '100644', type: 'blob', sha: j.sha }; });
+        entries.push({ path: repoPath('data/actividades.json'), mode: '100644', type: 'blob', sha: jb.sha });
+        delFiles.forEach(function (p) { entries.push({ path: repoPath(p), mode: '100644', type: 'blob', sha: null }); });
+        var msg = jobs.length ? 'Subir ' + jobs.length + ' archivo(s) y actualizar actividades' : 'Actualizar actividades del portafolio';
+        return commitAll(entries, msg).then(function () { return text; });
       });
-    });
-    delFiles.slice().forEach(function (p) {
-      chain = chain.then(function () { return delFile(p, 'Eliminar archivo: ' + p).then(function () { logLine('  ✓ borrado ' + p, 'ok'); step(); }).catch(function () { logLine('  ! no se pudo borrar ' + p, 'er'); step(); }); });
-    });
-    chain.then(function () {
+    }).then(function (text) {
+      baseText = text; step();
+      jobs.forEach(function (j) { j.a[j.k] = j.path; delete (pending[j.a.id] || {})[j.k]; });
       delFiles = []; ops = 0; data.actividades.forEach(function (a) { delete a._n; }); pending = {}; urls = {}; sync(); renderAll();
       $('#pTitle').textContent = '¡Listo! Cambios publicados'; $('#pBar').style.width = '100%';
+      logLine('  ✓ Todo se guardó en un solo envío a GitHub.', 'ok');
       logLine('GitHub Pages tarda cerca de 1 minuto en mostrar los cambios en tu página. Recarga con Ctrl+F5.', 'ok');
       $('#pSite').style.display = ''; $('#pClose').disabled = false;
-    }).catch(function (e) {
-      $('#pTitle').textContent = 'No se pudo completar'; logLine('✗ ' + e.message, 'er');
+    }).catch(function (er) {
+      $('#pTitle').textContent = 'No se pudo completar'; logLine('✗ ' + er.message, 'er');
       logLine('Tu borrador sigue aquí: corrige el problema y vuelve a pulsar “Publicar cambios”.'); $('#pClose').disabled = false;
     });
   });
 
   /* ---------- Inicio ---------- */
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { $('#ovEdit').classList.remove('open'); $('#ovConn').classList.remove('open'); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { $('#ovEdit').classList.remove('open'); $('#ovConn').classList.remove('open'); if ($('#ovBulk').classList.contains('open')) bkClose(); } });
   loadData().then(function () { status(); renderAll(); if (!cfg.token) setTimeout(openConn, 500); })
     .catch(function (e) {
       $('#main').innerHTML = '<div class="card"><div class="empty">No se pudieron cargar las actividades.<br>' + esc(e.message) + '<br><br>Abre este panel desde la dirección de tu sitio (no como archivo local).</div></div>';
