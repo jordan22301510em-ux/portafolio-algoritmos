@@ -1350,16 +1350,6 @@
       "documento": "trabajos/unidad 2/CostosProductos.rar"
     },
     {
-      "id": "u3s4-001",
-      "semana": 12,
-      "grupo": null,
-      "titulo": "Trabajo semana 4",
-      "desc": "Actividads demostradas en imágenes o documentos",
-      "etiqueta": "Pendiente",
-      "imagen": "trabajos/u3s4-evidencia.jpg",
-      "documento": "trabajos/u3s4-informe.pdf"
-    },
-    {
       "id": "u4s1-001",
       "semana": 13,
       "grupo": null,
@@ -1867,6 +1857,276 @@
       "desc": "",
       "etiqueta": "",
       "imagen": "trabajos/semana-10/metodo16ac3sem10-mx83zzofnde.webp",
+      "documento": ""
+    },
+    {
+      "id": "amx843lczcgh",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 1",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info1actividad1semana12-mx846pirz9e.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lczzdc",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 2",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info2actividad1semana12-mx846pjkizw.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz6cu",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 3",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info3actividad1semana12-mx846ph0hm5.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz9ze",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 4",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info4actividad1semana12-mx846phvj87.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz6mx",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 5",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info5actividad1semana12-mx846qr0vpc.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz4gj",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 6",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info6actividad1semana12-mx846qy7ezk.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcznbr",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 7",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info7actividad1semana12-mx846rga379.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lczilv",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 8",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info8actividad1semana12-mx846rkujd3.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz9bk",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 9",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info9actividad1semana12-mx846ro5njv.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz4b3",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 10",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info10actividad1semana12-mx846s3tol4.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz7zq",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 11",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info11actividad1semana12-mx846souv3h.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lczf8b",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 12",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info12actividad1semana12-mx846tcq8mb.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz9op",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 13",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info13actividad1semana12-mx846tlmf4s.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lczafq",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 14",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info14actividad1semana12-mx846u69ek0.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lcz9xk",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 15",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info15actividad1semana12-mx846uvbv56.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lczfwd",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 16",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info16actividad1semana12-mx846vbzqxv.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx843lczxvj",
+      "semana": 12,
+      "grupo": "actividad 1",
+      "titulo": "metodo 17",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info17actividad1semana12-mx846w1wsgg.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpc9a7",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 1",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info1actividad2semana12-mx846wk1xnc.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpc3u3",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 2",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info2actividad2semana12-mx846x4k3gk.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpc14d",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 3",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info3actividad2semana12-mx846xljbhr.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpcey1",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 4",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info4actividad2semana12-mx846y18cpm.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpcj8p",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 5",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info5actividad2semana12-mx846y9narm.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpc0ig",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 6",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info6actividad2semana12-mx846yi0qal.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpc9jy",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 7",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info7actividad2semana12-mx846yqtzti.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpcdks",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 8",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info8actividad2semana12-mx846z9our7.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpc6n5",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 9",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info9actividad2semana12-mx846zff0ci.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amx846jpcib3",
+      "semana": 12,
+      "grupo": "actividad 2",
+      "titulo": "Metodo 10",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-12/info10actividad2semana12-mx846zrkc2e.jpg",
       "documento": ""
     }
   ]
