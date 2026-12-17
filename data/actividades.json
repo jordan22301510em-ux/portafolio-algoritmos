@@ -1350,16 +1350,6 @@
       "documento": "trabajos/unidad 2/CostosProductos.rar"
     },
     {
-      "id": "u4s4-001",
-      "semana": 16,
-      "grupo": null,
-      "titulo": "Trabajo semana 4",
-      "desc": "Actividads demostradas en imágenes o documentos",
-      "etiqueta": "Pendiente",
-      "imagen": "trabajos/u4s4-evidencia.jpg",
-      "documento": "trabajos/u4s4-informe.pdf"
-    },
-    {
       "id": "amx828b3z6d8",
       "semana": 10,
       "grupo": null,
@@ -3298,6 +3288,36 @@
       "etiqueta": "",
       "imagen": "trabajos/semana-16/main-mxrs9zy7aai.png",
       "documento": ""
+    },
+    {
+      "id": "amxrsribu6nb",
+      "semana": 16,
+      "grupo": null,
+      "titulo": "Proyecto2 1",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-16/cargar-notas-desde-teclado-guia-java-mxrsshala3f.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amxrsribuxh8",
+      "semana": 16,
+      "grupo": null,
+      "titulo": "Proyecto2 2",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "trabajos/semana-16/infografia-java-menu-del-sistema-de-notas-mxrssh9ze6z.jpg",
+      "documento": ""
+    },
+    {
+      "id": "amxrsribu4qi",
+      "semana": 16,
+      "grupo": null,
+      "titulo": "Proyecto2 3",
+      "desc": "",
+      "etiqueta": "",
+      "imagen": "",
+      "documento": "trabajos/semana-16/sistema-registro-notas-netbeans-mxrssh7t8rr.zip"
     }
   ]
 }
